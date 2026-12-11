@@ -1,0 +1,42 @@
+{
+  "key": "lik-chi",
+  "name": "力之帝國",
+  "players": [
+    {
+      "name": "Alex Ng",
+      "army": "Space Marines (Astartes)",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "Fung Kit Yue",
+      "army": "Genestealer Cult",
+      "forceDisposition": "reconnaissance",
+      "scores": {}
+    },
+    {
+      "name": "KH LO",
+      "army": "Necrons",
+      "forceDisposition": "priority-assets",
+      "scores": {}
+    },
+    {
+      "name": "Kit Man Yu",
+      "army": "Adeptus Custodes",
+      "forceDisposition": "disruption",
+      "scores": {}
+    },
+    {
+      "name": "Steve Chu",
+      "army": "Grey Knights",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "Wisely Chan",
+      "army": "Tyranids",
+      "forceDisposition": "take-and-hold",
+      "scores": {}
+    }
+  ]
+}

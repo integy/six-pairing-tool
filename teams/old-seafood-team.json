@@ -1,0 +1,42 @@
+{
+  "key": "old-seafood",
+  "name": "Old Seafood",
+  "players": [
+    {
+      "name": "Agnon Wong",
+      "army": "Orks",
+      "forceDisposition": "disruption",
+      "scores": {}
+    },
+    {
+      "name": "Dickson Wan",
+      "army": "Leagues of Votann",
+      "forceDisposition": "reconnaissance",
+      "scores": {}
+    },
+    {
+      "name": "Dino Ng",
+      "army": "Emperor's Children",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "Hiu Ning Chan",
+      "army": "Adeptus Custodes",
+      "forceDisposition": "take-and-hold",
+      "scores": {}
+    },
+    {
+      "name": "Yuchi Fung",
+      "army": "Space Marines (Astartes)",
+      "forceDisposition": "priority-assets",
+      "scores": {}
+    },
+    {
+      "name": "Zivson Chan",
+      "army": "Chaos Space Marines",
+      "forceDisposition": "take-and-hold",
+      "scores": {}
+    }
+  ]
+}
