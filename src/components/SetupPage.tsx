@@ -49,7 +49,7 @@ async function loadAllTeams(): Promise<TeamDataFile[]> {
   } catch { /* fallback */ }
 
   // Fallback: load known teams
-  const knownKeys = ['morning', 'ivan'];
+  const knownKeys = ['morning', 'king-crimson', 'old-seafood', 'hk-academy', 'lik-chi', 'tok-kyu'];
   const results = await Promise.all(knownKeys.map(k => loadTeamJSON(k)));
   return results.filter(Boolean) as TeamDataFile[];
 }

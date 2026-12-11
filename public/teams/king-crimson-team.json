@@ -1,0 +1,42 @@
+{
+  "key": "king-crimson",
+  "name": "King Crimson",
+  "players": [
+    {
+      "name": "Andy Yeung",
+      "army": "Death Guard",
+      "forceDisposition": "disruption",
+      "scores": {}
+    },
+    {
+      "name": "Eric Yu",
+      "army": "Aeldari",
+      "forceDisposition": "priority-assets",
+      "scores": {}
+    },
+    {
+      "name": "Kaweng Lam",
+      "army": "Leagues of Votann",
+      "forceDisposition": "reconnaissance",
+      "scores": {}
+    },
+    {
+      "name": "Kevin Lee",
+      "army": "Adeptus Custodes",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "Manson HUI",
+      "army": "Space Wolves",
+      "forceDisposition": "take-and-hold",
+      "scores": {}
+    },
+    {
+      "name": "waichiu Ting",
+      "army": "Adepta Sororitas",
+      "forceDisposition": "priority-assets",
+      "scores": {}
+    }
+  ]
+}

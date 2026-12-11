@@ -39,5 +39,5 @@ test('new dataset state can be resumed after saving', () => {
   const state = { hkTeam: { key: 'morning' }, oppTeam: null, currentRound: 0, rounds: {}, allMatches: [] };
   saveState(state);
   assert.equal(loadState()?.hkTeam.key, 'morning');
-  assert.equal(JSON.parse(storage.get('six-pairing-state')).datasetVersion, 'morning-2026-11-v1');
+  assert.equal(JSON.parse(storage.get('six-pairing-state')).datasetVersion, 'teamhk-s1-2026-12-v1');
 });

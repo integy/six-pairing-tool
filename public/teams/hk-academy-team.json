@@ -1,0 +1,42 @@
+{
+  "key": "hk-academy",
+  "name": "Team Hong Kong Academy",
+  "players": [
+    {
+      "name": "Brian Concepcion",
+      "army": "Orks",
+      "forceDisposition": "reconnaissance",
+      "scores": {}
+    },
+    {
+      "name": "Gabriel Leung",
+      "army": "Astra Militarum",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "Ivan Wong",
+      "army": "Thousand Sons",
+      "forceDisposition": "disruption",
+      "scores": {}
+    },
+    {
+      "name": "Kristian Kammerer",
+      "army": "Death Guard",
+      "forceDisposition": "priority-assets",
+      "scores": {}
+    },
+    {
+      "name": "Norman Yasaratne",
+      "army": "Space Marines (Astartes)",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "q b",
+      "army": "Necrons",
+      "forceDisposition": "take-and-hold",
+      "scores": {}
+    }
+  ]
+}

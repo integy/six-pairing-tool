@@ -1,10 +1,26 @@
 [
   {
     "key": "morning",
-    "name": "Morning 娘"
+    "name": "Morning娘"
   },
   {
-    "key": "ivan",
-    "name": "Ivan 隊"
+    "key": "king-crimson",
+    "name": "King Crimson"
+  },
+  {
+    "key": "old-seafood",
+    "name": "Old Seafood"
+  },
+  {
+    "key": "hk-academy",
+    "name": "Team Hong Kong Academy"
+  },
+  {
+    "key": "lik-chi",
+    "name": "力之帝國"
+  },
+  {
+    "key": "tok-kyu",
+    "name": "特級咒物"
   }
 ]

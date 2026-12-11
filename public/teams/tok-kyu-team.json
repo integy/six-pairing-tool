@@ -1,0 +1,42 @@
+{
+  "key": "tok-kyu",
+  "name": "特級咒物",
+  "players": [
+    {
+      "name": "Cedric Mauvielle",
+      "army": "Chaos Knights",
+      "forceDisposition": "reconnaissance",
+      "scores": {}
+    },
+    {
+      "name": "Jerry Zhang",
+      "army": "Space Marines (Astartes)",
+      "forceDisposition": "disruption",
+      "scores": {}
+    },
+    {
+      "name": "Jireh Mok",
+      "army": "Necrons",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "Johnnie Lau",
+      "army": "Chaos Daemons",
+      "forceDisposition": "purge-the-foe",
+      "scores": {}
+    },
+    {
+      "name": "Morris Tung",
+      "army": "Adeptus Custodes",
+      "forceDisposition": "take-and-hold",
+      "scores": {}
+    },
+    {
+      "name": "Terence Tsui",
+      "army": "Leagues of Votann",
+      "forceDisposition": "priority-assets",
+      "scores": {}
+    }
+  ]
+}
