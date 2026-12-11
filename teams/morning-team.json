@@ -6,9 +6,7 @@
       "name": "Tim",
       "army": "World Eaters",
       "forceDisposition": "purge-the-foe",
-      "scores": {
-        "Andy Yeung": 4
-      }
+      "scores": {}
     },
     {
       "name": "Natsuki",
@@ -26,9 +24,7 @@
       "name": "Eric",
       "army": "T'au Empire",
       "forceDisposition": "reconnaissance",
-      "scores": {
-        "Jerry Zhang": 1
-      }
+      "scores": {}
     },
     {
       "name": "Him",
@@ -40,9 +36,7 @@
       "name": "King Sum",
       "army": "Dark Angels",
       "forceDisposition": "take-and-hold",
-      "scores": {
-        "waichiu Ting": 2.5
-      }
+      "scores": {}
     }
   ]
 }
