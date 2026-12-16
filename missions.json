@@ -1,0 +1,332 @@
+{
+  "pack": {
+    "name": "Chapter Approved 2026-27 Mission Deck",
+    "eventCompanion": "Warhammer Event Companion v1.4 (9 Dec 2026)",
+    "updated": "2026-12-16",
+    "source": "https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/",
+    "layoutNote": "Each Force Disposition pairing has three recommended terrain layouts (A, B, C). Event Companion v1.4 (9 Dec 2026) revised 26 of the 45 layouts and consolidated every Dawn of War / Sweeping Engagement deployment to Layout C.",
+    "layoutUrl": "https://rapidingress.com/40k-layout-reference",
+    "vpCap": "Primary max 45 VP (max 15 VP per battle round) · Secondary max 45 VP · Battle Ready army +10 VP"
+  },
+  "dispositions": {
+    "reconnaissance": {
+      "name": "Reconnaissance",
+      "shortName": "Recon",
+      "color": "#FFDE00",
+      "tagClass": "recon",
+      "emoji": "🔍",
+      "description": "Mobility-focused. Rewards table-quarter control, actions at specific locations, and fast repositioning. Favours MSU playstyles."
+    },
+    "priority-assets": {
+      "name": "Priority Assets",
+      "shortName": "Assets",
+      "color": "#b44dff",
+      "tagClass": "priority",
+      "emoji": "💎",
+      "description": "Most action-heavy disposition. Every mission has a special action. Requires high-OC, fast action units."
+    },
+    "disruption": {
+      "name": "Disruption",
+      "shortName": "Disrupt",
+      "color": "#00d4ff",
+      "tagClass": "disruption",
+      "emoji": "⚡",
+      "description": "Hit-and-run tactics, mixing action play with objective control. Rewards fast, small, lethal units."
+    },
+    "take-and-hold": {
+      "name": "Take and Hold",
+      "shortName": "Hold",
+      "color": "#00cc66",
+      "tagClass": "takehold",
+      "emoji": "🛡️",
+      "description": "Classic objective holding — no actions. The only disposition that scores VP for holding your home objective."
+    },
+    "purge-the-foe": {
+      "name": "Purge the Foe",
+      "shortName": "Purge",
+      "color": "#DE2910",
+      "tagClass": "purge",
+      "emoji": "💀",
+      "description": "Straightforward destruction. Rewards destroying enemy units and holding objectives."
+    }
+  },
+  "missions": {
+    "reconnaissance": {
+      "reconnaissance": {
+        "name": "Gather Intel",
+        "image": "mission-cards/reconnaissance__gather-intel.png",
+        "back": "mission-cards/reconnaissance__gather-intel-back.png",
+        "scoring": [
+          "6 VP — Control one or more central objectives. [1st battle round, end of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "7 VP each — Friendly unit completed the Extract Intelligence action this turn. [2nd+, end of your turn]",
+          "5 VP — Three or more of your operation markers are on the battlefield. [End of battle]",
+          "5 VP — One of your operation markers is within range of your opponent's home objective. [End of battle]"
+        ],
+        "action": "EXTRACT INTELLIGENCE — Shooting phase from round 2; one unit within range of one objective (excl. home) holding none of your markers; unlimited, each starting on a different objective; completes end of turn if you control it; place a marker."
+      },
+      "take-and-hold": {
+        "name": "Reconnaissance Sweep",
+        "image": "mission-cards/reconnaissance__reconnaissance-sweep.png",
+        "scoring": [
+          "3 VP — Three or more friendly units wholly within three different table quarters, none within 6\" of the centre. [End of your turn]",
+          "6 VP — Four or more friendly units wholly within four different table quarters, none within 6\" of the centre. [End of your turn]",
+          "1 VP each — Enemy unit destroyed this turn. [End of your turn]",
+          "3 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]"
+        ]
+      },
+      "purge-the-foe": {
+        "name": "Triangulation",
+        "image": "mission-cards/reconnaissance__triangulation.png",
+        "back": "mission-cards/reconnaissance__triangulation-back.png",
+        "scoring": [
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "3 VP — One objective triangulated; 6 VP — two; 10 VP — three or more. [2nd+, end of your turn]",
+          "10 VP — Control four or more objectives. [End of battle]"
+        ],
+        "action": "TRIANGULATE — from round 2, Shooting phase; one unit within range of one objective (excl. home); once per turn; completes end of turn if you control it; place a marker."
+      },
+      "disruption": {
+        "name": "Surveil the Foe",
+        "image": "mission-cards/reconnaissance__surveil-the-foe.png",
+        "back": "mission-cards/reconnaissance__surveil-the-foe-back.png",
+        "scoring": [
+          "4 VP — One or more enemy units were surveilled this turn, unless each of those units is within range of an objective that holds one of your opponent's operation markers. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "4 VP — Control more objectives than your opponent. [2nd+, end of Command phase]",
+          "5 VP — None of your opponent's operation markers are on the battlefield. [End of your turn]",
+          "Passive — Each time a friendly unit ends a move within range of one objective that holds opponent markers, remove those markers."
+        ],
+        "action": "SURVEIL THE FOE — Shooting phase; one unit; unlimited; immediate; pick an enemy unit within 18\" and visible that has not been surveilled this turn — it is surveilled until the end of the turn."
+      },
+      "priority-assets": {
+        "name": "Search and Scour",
+        "image": "mission-cards/reconnaissance__search-and-scour.png",
+        "scoring": [
+          "3 VP — Control one or more central objectives. [End of your turn]",
+          "2 VP — One or more enemy units that started the turn within a terrain area were destroyed. [End of your turn]",
+          "4 VP each — Objective you control (excl. home). [2nd+, end of Command phase]",
+          "5 VP — No enemy units are wholly within your territory. [End of battle]"
+        ]
+      }
+    },
+    "priority-assets": {
+      "priority-assets": {
+        "name": "Sabotage",
+        "image": "mission-cards/priority-assets__sabotage.png",
+        "back": "mission-cards/priority-assets__sabotage-back.png",
+        "scoring": [
+          "3 VP each — Friendly unit that committed sabotage this turn; +2 VP each if that unit is within range of an objective in the opponent's territory (cumulative). [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]"
+        ],
+        "action": "SABOTAGE — Shooting phase; one unit within range of one objective (excl. home); unlimited, each starting on a different objective; completes end of turn if that unit controls the objective."
+      },
+      "take-and-hold": {
+        "name": "Secure Asset",
+        "image": "mission-cards/priority-assets__secure-asset.png",
+        "back": "mission-cards/priority-assets__secure-asset-back.png",
+        "scoring": [
+          "4 VP — A friendly unit secured the asset this turn. [End of your turn]",
+          "2 VP — One or more enemy units that started the turn within range of a central objective were destroyed. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "4 VP — Control three or more objectives. [2nd+, end of Command phase]"
+        ],
+        "action": "SECURE ASSET — Shooting phase; one unit within range of one objective (excl. home); once per turn; completes end of turn if that unit controls the objective."
+      },
+      "purge-the-foe": {
+        "name": "Vital Link",
+        "image": "mission-cards/priority-assets__vital-link.png",
+        "back": "mission-cards/priority-assets__vital-link-back.png",
+        "scoring": [
+          "2 VP — Control one or more central objectives; +1 VP per your operation marker within range of one of them (cumulative). [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home); +4 VP if one of them is a central objective (cumulative). [2nd+, end of Command phase]",
+          "10 VP — Control your opponent's home objective. [End of battle]"
+        ],
+        "action": "MAINTAIN CONTROL — Shooting phase; one unit within range of one central objective; once per turn; completes end of turn if that unit controls the objective; place a marker."
+      },
+      "disruption": {
+        "name": "Extract Relic",
+        "image": "mission-cards/priority-assets__extract-relic.png",
+        "back": "mission-cards/priority-assets__extract-relic-back.png",
+        "scoring": [
+          "4 VP — A friendly unit performed a sensor sweep this turn. [End of your turn]",
+          "3 VP — One or more enemy units that started the turn within range of an objective were destroyed. [End of your turn]",
+          "4 VP — Only one of your opponent's operation markers remains, with one of your units in that terrain area and no enemy units there. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "5 VP — Same lone-marker condition at the end of the battle."
+        ],
+        "action": "SENSOR SWEEP — Shooting phase; one unit within range of one central objective; once per turn; completes end of turn if that unit controls the objective; remove one opponent operation marker (cannot start while only one opponent marker remains)."
+      },
+      "reconnaissance": {
+        "name": "Vanguard Operation",
+        "image": "mission-cards/priority-assets__vanguard-operation.png",
+        "back": "mission-cards/priority-assets__vanguard-operation-back.png",
+        "scoring": [
+          "4 VP — A friendly unit performed a vanguard operation this turn. [End of your turn]",
+          "2 VP — One or more enemy units were destroyed this turn. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "10 VP — Control your opponent's home objective. [End of battle]"
+        ],
+        "action": "VANGUARD OPERATION — Shooting phase; one unit within one terrain area inside the opponent's territory; once per turn; completes end of turn if no enemy units are within that terrain area."
+      }
+    },
+    "disruption": {
+      "disruption": {
+        "name": "Outmanoeuvre",
+        "image": "mission-cards/disruption__outmanoeuvre.png",
+        "scoring": [
+          "10 VP — Control your opponent's home objective. [Any round, end of your turn]",
+          "4 VP each — Objective you control (excl. home). [1st battle round, end of your turn]",
+          "5 VP each — Objective you control (excl. home). [2nd–3rd, end of Command phase]",
+          "6 VP each — Objective you control (excl. home). [4th+, end of your turn]"
+        ]
+      },
+      "take-and-hold": {
+        "name": "Death Trap",
+        "image": "mission-cards/disruption__death-trap.png",
+        "back": "mission-cards/disruption__death-trap-back.png",
+        "scoring": [
+          "2 VP each — Terrain area trapped this turn; +3 VP each of those that is an objective (cumulative). [End of your turn]",
+          "3 VP — One or more enemy units that started the turn within a terrain area were destroyed, if that terrain area is trapped. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]"
+        ],
+        "action": "BOOBY TRAP — Shooting phase; one unit within range of one objective (excl. home), or within one terrain area outside your deployment zone, not yet trapped; unlimited, each starting in a different terrain area; completes immediately; that terrain area is trapped (place a marker)."
+      },
+      "purge-the-foe": {
+        "name": "Delaying Action",
+        "image": "mission-cards/disruption__delaying-action.png",
+        "scoring": [
+          "2 VP each — Enemy unit destroyed this turn. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "3 VP — Control one or more central objectives and one or more expansion objectives. [End of your turn]"
+        ]
+      },
+      "priority-assets": {
+        "name": "Locate and Deny",
+        "image": "mission-cards/disruption__locate-and-deny.png",
+        "back": "mission-cards/disruption__locate-and-deny-back.png",
+        "scoring": [
+          "Start of battle — Place one of your operation markers in each of five terrain areas outside your deployment zone (fewer if there are not enough areas).",
+          "4 VP — One or more enemy units that started the turn within range of an objective were destroyed. [End of your turn]",
+          "4 VP — Only one of your operation markers remains, with one of your units in that terrain area and no enemy units there. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "5 VP — Same lone-marker condition at the end of the battle."
+        ],
+        "action": "SENSOR SWEEP — Shooting phase; one unit within range of one central objective; once per turn; completes end of turn if that unit controls the objective; remove one of your own markers (cannot start while only one remains)."
+      },
+      "reconnaissance": {
+        "name": "Smoke and Mirrors",
+        "image": "mission-cards/disruption__smoke-and-mirrors.png",
+        "back": "mission-cards/disruption__smoke-and-mirrors-back.png",
+        "scoring": [
+          "2 VP each — Objective that is decoyed; +2 VP each of those within your opponent's territory (cumulative). [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "10 VP — Four or more objectives are decoyed. [End of battle]"
+        ],
+        "action": "DECOY — Shooting phase; one unit within range of one objective (excl. home) that is not decoyed; unlimited, each starting on a different objective; completes end of turn if that unit controls the objective; place a marker (objective is decoyed)."
+      }
+    },
+    "take-and-hold": {
+      "take-and-hold": {
+        "name": "Battlefield Dominance",
+        "image": "mission-cards/take-and-hold__battlefield-dominance.png",
+        "scoring": [
+          "2 VP — Control more objectives than your opponent. [1st–2nd battle round, end of your turn]",
+          "3 VP each — Objective you control. [2nd+, end of Command phase (or end of turn in the 5th)]",
+          "+2 VP each — Those objectives excluding your home objective, if you also control your home objective (cumulative)."
+        ]
+      },
+      "disruption": {
+        "name": "Determined Acquisition",
+        "image": "mission-cards/take-and-hold__determined-acquisition.png",
+        "scoring": [
+          "2 VP — Control one or more objectives you did not control at the start of the turn (excluding your home objective); scores once per turn no matter how many. [End of your turn — revised Dec 2026]",
+          "3 VP each — Objective you control (excl. home). [2nd+, end of Command phase (or end of turn in the 5th)]",
+          "+3 VP each — Those objectives that are within your opponent's territory (cumulative)."
+        ]
+      },
+      "purge-the-foe": {
+        "name": "Immovable Object",
+        "image": "mission-cards/take-and-hold__immovable-object.png",
+        "scoring": [
+          "3 VP — Control one or more central objectives. [Any round, end of your turn]",
+          "5 VP each — Objective you control (excl. home). [2nd–4th battle round, end of Command phase]",
+          "5 VP each — Objective you control (excl. home). [5th battle round, end of your turn]"
+        ]
+      },
+      "priority-assets": {
+        "name": "Inescapable Dominion",
+        "image": "mission-cards/take-and-hold__inescapable-dominion.png",
+        "scoring": [
+          "4 VP — Control three or more objectives. [Any round, end of your turn]",
+          "5 VP — Control two or more objectives. [2nd+, end of Command phase (or end of turn in the 5th)]",
+          "4 VP — Control more objectives than your opponent. [Same timing]",
+          "5 VP — Control your opponent's home objective. [End of battle]"
+        ]
+      },
+      "reconnaissance": {
+        "name": "Purge and Secure",
+        "image": "mission-cards/take-and-hold__purge-and-secure.png",
+        "scoring": [
+          "3 VP — One or more enemy units destroyed this turn by a friendly unit within range of one or more objectives, OR one or more enemy units that started the turn within range of objectives were destroyed. [End of your turn]",
+          "4 VP each — Objective you control (excl. home). [2nd+, end of Command phase]",
+          "3 VP — Control one or more objectives you did not control at the start of the turn (excl. home). [End of your turn]"
+        ]
+      }
+    },
+    "purge-the-foe": {
+      "purge-the-foe": {
+        "name": "Meatgrinder",
+        "image": "mission-cards/purge-the-foe__meatgrinder.png",
+        "scoring": [
+          "3 VP — One or more enemy units were destroyed this turn. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "5 VP — More enemy units were destroyed this turn than friendly units were destroyed in the previous turn. [2nd+, end of your turn]",
+          "5 VP — Control your opponent's home objective. [End of your turn]"
+        ]
+      },
+      "take-and-hold": {
+        "name": "Unstoppable Force",
+        "image": "mission-cards/purge-the-foe__unstoppable-force.png",
+        "scoring": [
+          "3 VP — One or more enemy units were destroyed this turn. [End of your turn]",
+          "4 VP each — Objective you control (excl. home). [2nd+, end of Command phase]",
+          "3 VP — Control one or more objectives you did not control at the start of the turn (excl. home). [End of your turn]",
+          "5 VP — Control one or more central objectives. [End of battle]"
+        ]
+      },
+      "disruption": {
+        "name": "Punishment",
+        "image": "mission-cards/purge-the-foe__punishment.png",
+        "scoring": [
+          "Start of your turn — Condemn one to three enemy units that are within range of objectives and/or destroyed friendly units last turn; if none qualify, condemn one enemy unit on the battlefield (Aircraft included per Dec 2026 FAQ).",
+          "5 VP — One or more condemned enemy units left the battlefield this turn. [End of a turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "5 VP — Control more objectives than your opponent. [2nd+, end of Command phase]",
+          "8 VP — Control your opponent's home objective. [End of battle]"
+        ]
+      },
+      "priority-assets": {
+        "name": "Destroyer's Wrath",
+        "image": "mission-cards/purge-the-foe__destroyers-wrath.png",
+        "scoring": [
+          "3 VP — One or more enemy units were destroyed this turn. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "6 VP — Control more objectives than your opponent. [2nd+, end of Command phase]",
+          "4 VP — More enemy units were destroyed this turn than friendly units were destroyed in the previous turn. [End of your turn]"
+        ]
+      },
+      "reconnaissance": {
+        "name": "Consecrate",
+        "image": "mission-cards/purge-the-foe__consecrate.png",
+        "scoring": [
+          "Consecration — Each friendly unit that destroys a unit becomes a consecration unit; at the end of your turn each may consecrate one objective in range (excl. home) by placing a marker.",
+          "3 VP — One or two objectives are consecrated; 6 VP — three or more. [End of your turn]",
+          "4 VP — Control one or more objectives (excl. home). [2nd+, end of Command phase]",
+          "4 VP — Control more objectives than your opponent. [2nd+, end of Command phase]",
+          "5 VP — Your opponent's home objective is consecrated. [End of battle]"
+        ]
+      }
+    }
+  }
+}

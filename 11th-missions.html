@@ -164,6 +164,8 @@
     border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.75rem;
   }
   footer a { color: var(--cyan); text-decoration: none; }
+  .pack-note { color: var(--text-dim); font-size: 0.82rem; line-height: 1.5; margin: 0 0 20px; }
+  .pack-note strong { color: var(--gold); }
 </style>
 </head>
 <body>
@@ -198,200 +200,46 @@
     </div>
   </div>
 
+  <p class="pack-note" id="packNote"></p>
+
   <div class="result-area" id="resultArea">
     <div class="mission-cards" id="missionCards"></div>
     <div class="info-box" id="infoBox"></div>
   </div>
 
   <footer>
-    Mission card images from <a href="https://gdmissions.app/11th/primary-missions" target="_blank">GDM 2026</a> ·
-    Data sourced from Goonhammer / Tabletop Battles (June 2–6, 2026) ·
-    Based on Games Workshop preview rules
+    Cards from <a href="https://gdmissions.app/11th/primary-missions" target="_blank">GDM 2026</a> ·
+    Rules: Chapter Approved 2026-27 Mission Deck + <a href="https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/" target="_blank">Event Companion v1.4</a> (9 Dec 2026) ·
+    <a href="https://rapidingress.com/40k-layout-reference" target="_blank">Terrain layouts A/B/C</a>
   </footer>
 </div>
 
 <script>
 // ─── Mission Data ───
-const BASE_IMG = 'mission-cards';
+// Loaded from missions.json (emitted from src/data/missions.json at build time)
+// so the app and this page never drift apart.
+const MISSIONS = {};
+let PACK = null;
 
-const MISSIONS = {
-  disruption: {
-    name: "Disruption",
-    description: "Hit-and-run tactics, mixing action play with objective control. Rewards fast, small, lethal units.",
-    color: "disruption",
-    missions: {
-      disruption: {
-        name: "Outmanoeuvre", objectives: 5,
-        image: `${BASE_IMG}/disruption__outmanoeuvre.png`,
-        scoring: [
-          "<span class=vp>10 VP</span> — Control opponent's home objective. [Any battle round, end of your turn]",
-          "<span class=vp>4 VP</span> each — Control each objective excluding home. [1st battle round, end of your turn]",
-          "<span class=vp>5 VP</span> each — Control each objective excluding home. [2nd–3rd, end of Command phase]",
-          "<span class=vp>6 VP</span> each — Control each objective excluding home. [4th+, end of your turn]"
-        ]
-      },
-      "take-and-hold": {
-        name: "Death Trap", objectives: 5,
-        image: `${BASE_IMG}/disruption__death-trap.png`,
-        back: `${BASE_IMG}/disruption__death-trap-back.png`,
-        scoring: ["Perform actions on objectives you control to score VP. Fast units with decent OC essential.", "Control No Man's Land objectives for additional scoring.", "Opponent (Take and Hold): scores purely by holding objectives."]
-      },
-      "purge-the-foe": {
-        name: "Delaying Action", objectives: 5,
-        image: `${BASE_IMG}/disruption__delaying-action.png`,
-        scoring: ["Perform actions on objectives to score VP.", "Each enemy unit destroyed: <span class=vp>1 VP</span> [End of your turn].", "Stall the Purge the Foe opponent while completing actions."]
-      },
-      "priority-assets": {
-        name: "Locate and Deny", objectives: 5,
-        image: `${BASE_IMG}/disruption__locate-and-deny.png`,
-        back: `${BASE_IMG}/disruption__locate-and-deny-back.png`,
-        scoring: ["Both players have actions. Identify and deny opponent's priority assets.", "Control No Man's Land objectives for additional scoring.", "Fast action units essential to outpace Priority Assets."]
-      },
-      reconnaissance: {
-        name: "Smoke and Mirrors", objectives: 6,
-        image: `${BASE_IMG}/disruption__smoke-and-mirrors.png`,
-        back: `${BASE_IMG}/disruption__smoke-and-mirrors-back.png`,
-        scoring: ["Only 6-objective Disruption mission. Two central objectives.", "Perform actions on objectives. Highly mobile cat-and-mouse vs Reconnaissance.", "Deception and speed are key."]
-      }
+const ORDER = ['disruption', 'purge-the-foe', 'priority-assets', 'take-and-hold', 'reconnaissance'];
+
+async function loadData() {
+  const res = await fetch('./missions.json?v=' + Date.now());
+  if (!res.ok) throw new Error('missions.json ' + res.status);
+  const data = await res.json();
+  PACK = data.pack;
+  for (const key of ORDER) {
+    const d = data.dispositions[key];
+    const missions = {};
+    for (const [opp, m] of Object.entries(data.missions[key])) {
+      const scoring = m.scoring.slice();
+      if (m.action) scoring.push('ACTION — ' + m.action);
+      missions[opp] = { ...m, scoring };
     }
-  },
-  "purge-the-foe": {
-    name: "Purge the Foe",
-    description: "The most straightforward disposition. Rewards destroying enemy units and holding objectives — what armies are already built to do.",
-    color: "purge",
-    missions: {
-      "purge-the-foe": {
-        name: "Meatgrinder", objectives: 5,
-        image: `${BASE_IMG}/purge-the-foe__meatgrinder.png`,
-        scoring: ["Mirror match. Both players score by destroying enemy units + holding objectives.", "Pure attrition — superior killing power wins.", "Control objectives outside your deployment zone for additional VP."]
-      },
-      "take-and-hold": {
-        name: "Unstoppable Force", objectives: 5,
-        image: `${BASE_IMG}/purge-the-foe__unstoppable-force.png`,
-        scoring: ["Destroy ≥1 enemy unit: score VP each turn.", "Control objectives outside deployment zone: score VP [Command phase, 2nd+].", "Control objective you didn't control at start of turn: <span class=vp>3 VP</span> [End of turn].", "End of battle: <span class=vp>5 VP</span> for controlling Central Objective."]
-      },
-      disruption: {
-        name: "Punishment", objectives: 5,
-        image: `${BASE_IMG}/purge-the-foe__punishment.png`,
-        scoring: ["Primary scoring through destroying enemy units.", "Control objectives outside deployment zone for additional VP.", "Punish Disruption's hit-and-run tactics with overwhelming firepower."]
-      },
-      "priority-assets": {
-        name: "Destroyer's Wrath",
-        image: `${BASE_IMG}/purge-the-foe__destroyers-wrath.png`,
-        scoring: ["Destroy enemy units to score VP.", "Priority Assets opponent is busy with actions — press the attack.", "Prevent opponent's action completion by eliminating action units."]
-      },
-      reconnaissance: {
-        name: "Consecrate",
-        image: `${BASE_IMG}/purge-the-foe__consecrate.png`,
-        scoring: ["Destroy enemy units and hold objectives to score.", "Reconnaissance opponent spreads across table — deny their movement.", "Control key positions to block table-quarter scoring."]
-      }
-    }
-  },
-  "priority-assets": {
-    name: "Priority Assets",
-    description: "The most action-heavy disposition. Every mission has a special action. Requires high-OC, fast action units. Actions complete end of your turn.",
-    color: "priority",
-    missions: {
-      "priority-assets": {
-        name: "Sabotage",
-        image: `${BASE_IMG}/priority-assets__sabotage.png`,
-        back: `${BASE_IMG}/priority-assets__sabotage-back.png`,
-        scoring: ["Mirror match. Both players complete actions to score.", "Pure action economy — whoever completes more actions faster wins.", "Control objectives to enable action completion."]
-      },
-      "take-and-hold": {
-        name: "Secure Asset", objectives: 6,
-        image: `${BASE_IMG}/priority-assets__secure-asset.png`,
-        back: `${BASE_IMG}/priority-assets__secure-asset-back.png`,
-        scoring: ["<span class=vp>4 VP</span> — Secure Asset action on an objective (excl. home). [End of turn]", "<span class=vp>2 VP</span> — Destroy ≥1 unit within range of a Central Objective. [End of turn]", "<span class=vp>4 VP</span> — Control objective excl. home. [Command phase, 2nd+]", "<span class=vp>4 VP</span> bonus — Control 3+ objectives including home."]
-      },
-      "purge-the-foe": {
-        name: "Vital Link",
-        image: `${BASE_IMG}/priority-assets__vital-link.png`,
-        back: `${BASE_IMG}/priority-assets__vital-link-back.png`,
-        scoring: ["Complete critical actions to establish a Vital Link.", "Purge the Foe opponent focuses on killing — speed is your advantage.", "Control objectives to protect your actions."]
-      },
-      disruption: {
-        name: "Extract Relic",
-        image: `${BASE_IMG}/priority-assets__extract-relic.png`,
-        back: `${BASE_IMG}/priority-assets__extract-relic-back.png`,
-        scoring: ["Extract the relic by completing actions on key objectives.", "Both players have actions — race to complete yours first.", "Fast, expendable action units are critical."]
-      },
-      reconnaissance: {
-        name: "Vanguard Operation",
-        image: `${BASE_IMG}/priority-assets__vanguard-operation.png`,
-        back: `${BASE_IMG}/priority-assets__vanguard-operation-back.png`,
-        scoring: ["Execute vanguard actions while controlling objectives.", "Both players highly mobile — action-economy duel.", "Push forward aggressively to complete actions first."]
-      }
-    }
-  },
-  "take-and-hold": {
-    name: "Take and Hold",
-    description: "Classic Warhammer — pure objective holding, no actions. The only disposition that can score VP for holding your home objective.",
-    color: "takehold",
-    missions: {
-      "take-and-hold": {
-        name: "Battlefield Dominance", objectives: 5,
-        image: `${BASE_IMG}/take-and-hold__battlefield-dominance.png`,
-        scoring: ["<span class=vp>2 VP</span> — Control more objectives than opponent. [1st–2nd, end of turn]", "<span class=vp>3 VP</span> each — Control each objective. [2nd+, end of Command phase]", "<span class=vp>+2 VP</span> each — Bonus for each excl. home, if you control home objective."]
-      },
-      disruption: {
-        name: "Determined Acquisition", objectives: 5,
-        image: `${BASE_IMG}/take-and-hold__determined-acquisition.png`,
-        scoring: ["Score VP by holding objectives. Disruption opponent busy with actions.", "Hold your ground — don't let hit-and-run tactics dislodge you.", "Durable objective-holding units essential."]
-      },
-      "purge-the-foe": {
-        name: "Immovable Object", objectives: 5,
-        image: `${BASE_IMG}/take-and-hold__immovable-object.png`,
-        scoring: ["Hold objectives to score VP. Purge opponent kills your units to stop you.", "Survive the onslaught and maintain objective control.", "Resilience is everything — the longer you hold, the more you score."]
-      },
-      "priority-assets": {
-        name: "Inescapable Dominion", objectives: 6,
-        image: `${BASE_IMG}/take-and-hold__inescapable-dominion.png`,
-        scoring: ["Only 6-objective Take and Hold mission. Favours Take and Hold.", "Score VP by holding objectives. Priority Assets spread thin on actions.", "Two central objectives provide safer scoring."]
-      },
-      reconnaissance: {
-        name: "Purge and Secure", objectives: 5,
-        image: `${BASE_IMG}/take-and-hold__purge-and-secure.png`,
-        scoring: ["Hold objectives to score VP. Reconnaissance moves around table edges.", "Clear the area and secure objectives before being flanked.", "Prevent encirclement by holding key positions."]
-      }
-    }
-  },
-  reconnaissance: {
-    name: "Reconnaissance",
-    description: "The most mobility-focused disposition. Rewards table-quarter control, actions at specific locations, and fast repositioning. Favours MSU playstyles.",
-    color: "recon",
-    missions: {
-      reconnaissance: {
-        name: "Gather Intel",
-        image: `${BASE_IMG}/reconnaissance__gather-intel.png`,
-        back: `${BASE_IMG}/reconnaissance__gather-intel-back.png`,
-        scoring: ["Mirror match. Race to gather intelligence at key locations.", "Move fast, complete actions, deny opponent's intel-gathering.", "Pure mobility duel."]
-      },
-      "take-and-hold": {
-        name: "Reconnaissance Sweep", objectives: 5,
-        image: `${BASE_IMG}/reconnaissance__reconnaissance-sweep.png`,
-        scoring: ["<span class=vp>3 VP</span> — 3+ units wholly within 3 different table quarters (not within 6\" of centre). [End of turn]", "<span class=vp>6 VP</span> — 4+ units wholly within 4 different table quarters.", "<span class=vp>1 VP</span> each — Destroy an enemy unit. [End of turn]"]
-      },
-      "purge-the-foe": {
-        name: "Triangulation",
-        image: `${BASE_IMG}/reconnaissance__triangulation.png`,
-        back: `${BASE_IMG}/reconnaissance__triangulation-back.png`,
-        scoring: ["Complete actions at multiple locations to triangulate and score.", "Purge opponent tries to intercept — speed vs. firepower.", "Spread out and complete actions before opponent responds."]
-      },
-      disruption: {
-        name: "Surveil the Foe",
-        image: `${BASE_IMG}/reconnaissance__surveil-the-foe.png`,
-        back: `${BASE_IMG}/reconnaissance__surveil-the-foe-back.png`,
-        scoring: ["Deploy units at specific locations to surveil the enemy.", "Both players highly mobile — cat and mouse.", "Positioning and timing over raw killing power."]
-      },
-      "priority-assets": {
-        name: "Search and Scour",
-        image: `${BASE_IMG}/reconnaissance__search-and-scour.png`,
-        scoring: ["Search target zones and complete actions to score.", "Both players heavy on actions — ultimate action-economy matchup.", "Fast, sacrificial action units essential."]
-      }
-    }
+    MISSIONS[key] = { name: d.name, description: d.description, color: d.tagClass, missions };
   }
-};
+  return ORDER;
+}
 
 const DISPOSITION_KEYS = ['disruption', 'purge-the-foe', 'priority-assets', 'take-and-hold', 'reconnaissance'];
 
@@ -404,10 +252,11 @@ function toggleBack(btn) {
     : '<span class="flip-icon">🔄</span> Show Rules (back)';
 }
 
-function init() {
+async function init() {
+  const order = await loadData();
   const sel1 = document.getElementById('p1Disposition');
   const sel2 = document.getElementById('p2Disposition');
-  DISPOSITION_KEYS.forEach(key => {
+  order.forEach(key => {
     [sel1, sel2].forEach(sel => {
       const opt = document.createElement('option');
       opt.value = key;
@@ -415,6 +264,11 @@ function init() {
       sel.appendChild(opt);
     });
   });
+  const note = document.getElementById('packNote');
+  if (note && PACK) {
+    note.innerHTML = `<strong>${PACK.name}</strong> · ${PACK.eventCompanion} · ${PACK.layoutNote} ` +
+      `<a href="${PACK.layoutUrl}" target="_blank">See layouts</a>`;
+  }
 }
 
 function updateMissions() {
@@ -456,7 +310,7 @@ function updateMissions() {
       <strong>${p1Data.name}</strong> → <strong>${p1Mission.name}</strong><br>
       <strong>${p2Data.name}</strong> → <strong>${p2Mission.name}</strong><br>
       ${same ? '<br>⚠️ Mirror Disposition — each player has a different mission from the same category.' : '<br>Different Dispositions — each player has a fundamentally different mission experience.'}
-      <br><br><strong>VP Cap:</strong> Max 45 VP from Primary Mission (max 15 VP per battle round)<br>
+      <br><br><strong>VP Cap:</strong> ${PACK ? PACK.vpCap : ''}<br>
       <strong>Going Second:</strong> Scores at end of your turn on battle round 5 (instead of Command phase)
     </p>`;
 }
