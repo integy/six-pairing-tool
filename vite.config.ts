@@ -7,6 +7,9 @@ import { readFileSync } from 'node:fs'
 const missions = JSON.parse(
   readFileSync(new URL('./src/data/missions.json', import.meta.url), 'utf8'),
 )
+const layouts = JSON.parse(
+  readFileSync(new URL('./src/data/layouts.json', import.meta.url), 'utf8'),
+)
 
 export default defineConfig({
   base: './',
@@ -19,6 +22,11 @@ export default defineConfig({
           type: 'asset',
           fileName: 'missions.json',
           source: JSON.stringify(missions, null, 2),
+        })
+        this.emitFile({
+          type: 'asset',
+          fileName: 'layouts.json',
+          source: JSON.stringify(layouts),
         })
       },
     },

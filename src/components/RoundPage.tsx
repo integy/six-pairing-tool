@@ -4,6 +4,7 @@ import type { RoundState, RoundPairing } from '../types';
 import { createEmptyRound } from '../engine';
 import { getMission } from '../missionData';
 import type { ForceDisposition, MissionInfo } from '../missionData';
+import { LayoutPicker } from '../layoutData';
 
 // Inline FD lookup
 const FD_MAP: Record<string, { shortName: string; tagClass: string }> = {
@@ -64,6 +65,7 @@ function MissionMini({ mission, fd, vsFd }: { mission: MissionInfo; fd: ForceDis
           {mission.action && <div className="mission-action">⚑ {mission.action}</div>}
         </div>
       )}
+      <LayoutPicker fd={fd} vsFd={vsFd} height={170} />
     </div>
   );
 }
