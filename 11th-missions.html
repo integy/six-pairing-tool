@@ -166,6 +166,21 @@
   footer a { color: var(--cyan); text-decoration: none; }
   .pack-note { color: var(--text-dim); font-size: 0.82rem; line-height: 1.5; margin: 0 0 20px; }
   .pack-note strong { color: var(--gold); }
+  .layout-box { margin-top: 22px; display: none; }
+  .layout-box.active { display: block; }
+  .layout-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .layout-head h4 { font-size: 0.95rem; color: var(--gold); letter-spacing: 0.5px; }
+  .layout-tabs { display: flex; gap: 6px; margin-left: auto; }
+  .layout-tab {
+    min-width: 28px; padding: 3px 10px; font-size: 0.78rem; font-weight: 700;
+    color: var(--text-dim); background: var(--card); border: 1px solid var(--border);
+    border-radius: 5px; cursor: pointer; font-family: inherit;
+  }
+  .layout-tab.active { color: #0a0a14; background: var(--gold); border-color: var(--gold); }
+  .layout-canvas { background: #0b0f14; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+  .layout-canvas svg { display: block; width: 100%; height: auto; }
+  .layout-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 0.72rem; color: var(--text-dim); }
+  .layout-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 </style>
 </head>
 <body>
@@ -204,6 +219,7 @@
 
   <div class="result-area" id="resultArea">
     <div class="mission-cards" id="missionCards"></div>
+    <div class="layout-box" id="layoutBox"></div>
     <div class="info-box" id="infoBox"></div>
   </div>
 
@@ -250,6 +266,83 @@ function toggleBack(btn) {
   btn.innerHTML = isVisible
     ? '<span class="flip-icon">🔄</span> Show Front'
     : '<span class="flip-icon">🔄</span> Show Rules (back)';
+}
+
+// ─── Terrain layouts ───
+let LAYOUT_PACK = null;
+const FD_CODE = { 'take-and-hold': 'TH', 'purge-the-foe': 'PF', disruption: 'DI', reconnaissance: 'RE', 'priority-assets': 'PA' };
+let layoutChoice = 0;
+
+async function loadLayouts() {
+  if (LAYOUT_PACK) return LAYOUT_PACK;
+  const res = await fetch('./layouts.json?v=' + Date.now());
+  if (!res.ok) throw new Error('layouts.json ' + res.status);
+  LAYOUT_PACK = await res.json();
+  return LAYOUT_PACK;
+}
+
+function poly(q, quant) {
+  const out = [];
+  for (let i = 0; i < q.length; i += 2) out.push(`${(q[i] / quant).toFixed(2)},${(q[i + 1] / quant).toFixed(2)}`);
+  return out.join(' ');
+}
+
+function layoutSvg(layout, quant) {
+  const { w, h } = layout;
+  const zones = layout.zones.map(z => `<polygon points="${poly(z.q, quant)}"
+      fill="${z.t === 'opponent' ? 'rgba(222,41,16,0.10)' : 'rgba(0,212,255,0.10)'}"
+      stroke="${z.t === 'opponent' ? 'rgba(222,41,16,0.5)' : 'rgba(0,212,255,0.5)'}"
+      stroke-width="0.18" stroke-dasharray="1.2 0.9" />`).join('');
+  const pieces = layout.areas.flatMap(a => a.p.map(piece => `<polygon points="${poly(piece.q, quant)}"
+      fill="${piece.d ? '#38483b' : '#4a4a2e'}" stroke="${piece.d ? '#7fa383' : '#b8a94e'}"
+      stroke-width="0.15" stroke-linejoin="round" />`)).join('');
+  const objs = layout.areas.filter(a => a.obj && a.p[0]).map(a => {
+    let cx = 0, cy = 0, n = 0;
+    const q = a.p[0].q;
+    for (let i = 0; i < q.length; i += 2) { cx += q[i] / quant; cy += q[i + 1] / quant; n++; }
+    return `<circle cx="${(cx / n).toFixed(2)}" cy="${(cy / n).toFixed(2)}" r="1.15" fill="none" stroke="#FFDE00" stroke-width="0.28" />
+            <circle cx="${(cx / n).toFixed(2)}" cy="${(cy / n).toFixed(2)}" r="0.3" fill="#FFDE00" />`;
+  }).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${layout.label} layout ${layout.v}">
+    <rect x="0" y="0" width="${w}" height="${h}" fill="#0b0f14" stroke="#2a3340" stroke-width="0.25" />
+    ${zones}${pieces}${objs}
+    <text x="1" y="2.6" fill="#8a97a8" font-size="1.7">ATTACKER</text>
+    <text x="1" y="${h - 1.2}" fill="#8a97a8" font-size="1.7">DEFENDER</text>
+    <text x="${w - 1}" y="2.6" text-anchor="end" fill="#888" font-size="1.7">60" x 44"</text>
+  </svg>`;
+}
+
+async function renderLayouts(fdA, fdB) {
+  const box = document.getElementById('layoutBox');
+  const key = [FD_CODE[fdA], FD_CODE[fdB]].sort().join('-');
+  let pack;
+  try { pack = await loadLayouts(); } catch (e) { box.classList.remove('active'); return; }
+  const layouts = ['A', 'B', 'C'].map(v => pack.layouts.find(l => l.id === `${key}-${v}`)).filter(Boolean);
+  if (!layouts.length) { box.classList.remove('active'); return; }
+  if (layoutChoice >= layouts.length) layoutChoice = 0;
+  const current = layouts[layoutChoice];
+  box.classList.add('active');
+  box.innerHTML = `
+    <div class="layout-head">
+      <h4>🗺️ Terrain Layouts A / B / C</h4>
+      <div class="layout-tabs">
+        ${layouts.map((l, i) => `<button class="layout-tab${i === layoutChoice ? ' active' : ''}" onclick="chooseLayout(${i})">${l.v}</button>`).join('')}
+      </div>
+    </div>
+    <div class="layout-canvas">${layoutSvg(current, pack.quant)}</div>
+    <div class="layout-legend">
+      <span><i style="background:#4a4a2e;border:1px solid #b8a94e"></i>Light terrain</span>
+      <span><i style="background:#38483b;border:1px solid #7fa383"></i>Dense / obscuring</span>
+      <span><i style="background:transparent;border:1px solid #FFDE00;border-radius:50%"></i>Objective</span>
+      <span><i style="background:rgba(0,212,255,0.25);border:1px dashed #00d4ff"></i>Deployment zone</span>
+    </div>`;
+}
+
+function chooseLayout(i) {
+  layoutChoice = i;
+  const p1 = document.getElementById('p1Disposition').value;
+  const p2 = document.getElementById('p2Disposition').value;
+  if (p1 && p2) renderLayouts(p1, p2);
 }
 
 async function init() {
@@ -303,6 +396,7 @@ function updateMissions() {
     </div>`;
   };
   missionCards.innerHTML = card(p1Data, p1Mission, 'p1-card') + card(p2Data, p2Mission, 'p2-card');
+  renderLayouts(p1, p2);
   const same = p1 === p2;
   infoBox.innerHTML = `
     <h4>📋 Pairing Summary</h4>
