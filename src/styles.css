@@ -149,6 +149,7 @@ select:focus { outline: none; border-color: #FFDE00; }
 }
 .mission-mini .mission-obj { font-size: 0.75rem; color: #FFDE00; margin-top: 4px; }
 .mission-mini .mission-desc { font-size: 0.72rem; color: #8892b0; margin-top: 6px; line-height: 1.5; }
+.mission-mini .mission-action { margin-top: 6px; color: #b8a26a; font-size: 0.68rem; line-height: 1.45; }
 .mission-flip-btn {
   display: inline-flex; align-items: center; gap: 4px;
   margin-top: 6px; padding: 4px 10px;

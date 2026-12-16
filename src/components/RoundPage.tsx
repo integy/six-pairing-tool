@@ -61,6 +61,7 @@ function MissionMini({ mission, fd, vsFd }: { mission: MissionInfo; fd: ForceDis
       {mission.scoring.length > 0 && (
         <div className="mission-desc">
           {mission.scoring.slice(0, 2).map((s, i) => <div key={i}>• {s}</div>)}
+          {mission.action && <div className="mission-action">⚑ {mission.action}</div>}
         </div>
       )}
     </div>
